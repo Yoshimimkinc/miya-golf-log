@@ -55,6 +55,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `miyaGolfSound`：効果音（`on`既定 / `off`）。Web Audioで合成（音源ファイルなし）：ボタン・チップのタップ=スイング音 `sfxSwing()`（captureのclickリスナー、`data-snd="none"`で除外）、「次へ」`nextHole()`=カップイン音 `sfxCup()`。データ管理・プレー中メニューでON/OFF。
 - `miyaGolfClubs`：番手別距離表（`{番手:キャリーyd}`）。データ管理／プレー中メニューの「番手別距離表」（`clubModal`）で編集。ヤーデージ登録済みコースのPar3ではホールバーに推奨番手を表示（`clubFor()`）。
 
+### 事件簿→OB/ペナ自動補完
+`notePen(note)` が事件簿メモから OB（「OB」、「2回OB」等の回数付き、セーフ/なしは除外）と1ペナ（ペナ/アンプレ/池）を数える。OB/penが0のホールだけ補完：「次へ」時（`penFromNoteHere()`、トースト）・保存時（`roundData()`→`fillPenFromNotes()`）・過去ラウンド一括（データ管理「事件簿からOB・ペナを補完」`fixPenHistory()`、totals再計算）。
+
 ### 後方互換の要：`ensureH()` と `normalizeRound()`
 - `ensureH()`：古い／不完全なホールオブジェクトの欠損フィールドを補完。**localStorage・インポートから読んだ hole は必ず `ensureH()` を通す**（データ構造を変える時はここを更新）。
 - `normalizeRound()`：バックアップ／MD インポートで取り込んだラウンドを補正。旧データ（練習/コンペ区分あり等）もここで互換吸収。
