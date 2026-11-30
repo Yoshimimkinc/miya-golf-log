@@ -63,7 +63,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `normalizeRound()`：バックアップ／MD インポートで取り込んだラウンドを補正。旧データ（練習/コンペ区分あり等）もここで互換吸収。
 
 ### スタッツ
-`roundStats()`（1ラウンド）と集計系（ホーム3タイル＋`stats` 画面）。パーオン率・ボギーオン率・平均パット・3パット率・寄せワン率・炎上率（トリプル+以上）・Par3/4/5別平均・推移グラフ・コース別／ホール別平均・バーディ履歴・年間比較など。
+`statsHtml()` のタイルに OB回数・OBホール率・1ペナ回数（複数ラウンド時は18Hあたり）、下に「OBの影響」表（`obImpact()`/`obCompareHtml()`：OBあり/なしホールの平均vsPar＋OBなしペースの18H換算）。`roundStats()`（1ラウンド）と集計系（ホーム3タイル＋`stats` 画面）。パーオン率・ボギーオン率・平均パット・3パット率・寄せワン率・炎上率（トリプル+以上）・Par3/4/5別平均・推移グラフ・コース別／ホール別平均・バーディ履歴・年間比較など。
 
 ### IN→OUT レイアウトのホール番号
 `isInOutLayout()` が `layout` に `'IN→OUT'` を含むか判定し、`displayHoleNo()` が表示番号をずらす（後半を1〜9、前半を10〜18と表示）。`displaySideName()` がセクション名を返す。番号・セクション表示まわりを触る時に注意。
