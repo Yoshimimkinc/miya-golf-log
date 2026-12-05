@@ -54,6 +54,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `miyaGolfTheme`：画面テーマ（`std` / `win95`）。データ管理の「画面テーマ」で切替。`body.win95` クラスでCSSオーバーライド。
 - `miyaGolfMantraAdd`：新マントラ一括追加の適用済みフラグ（適用済みバッチ数。`MANTRA_BATCHES` の未適用分を既存の `miyaGolfMantras` の先頭へ順に1回だけ追加する起動時マイグレーション。新しいマントラを配るときは配列にバッチを足す）。
 - `miyaGolfSound`：効果音（`on`既定 / `off`）。Web Audioで合成（音源ファイルなし）：ボタン・チップのタップ=スイング音 `sfxSwing()`（captureのclickリスナー、`data-snd="none"`で除外）、「次へ」`nextHole()`=カップイン音 `sfxCup()`。データ管理・プレー中メニューでON/OFF。
+- `miyaGolfShareOpt`：シェア画像の表示項目ON/OFF（`{course,date,holes,brd,ob,stats}`）。シェア画像は `shareImage(id)` が編集シート `shareModal` を開き（プレビュー=`drawShare(r,photo,o)` のcanvas、項目チップ・ひとこと・背景写真・写真位置）、「シェアする」`shareSend()` で共有。
 - `miyaGolfClubs`：番手別距離表（`{番手:キャリーyd}`）。データ管理／プレー中メニューの「番手別距離表」（`clubModal`）で編集。ヤーデージ登録済みコースのPar3ではホールバーに推奨番手を表示（`clubFor()`）。
 
 ### 事件簿→OB/ペナ自動補完
